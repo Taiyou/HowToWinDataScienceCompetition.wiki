@@ -91,3 +91,56 @@ If submission's score do not match local validation score, we should
 - check if we overfitted
 - check if we chose correct split strategy
 - check if train/test have different distributions.
+
+## Data leakages
+### Leaks in time series
+- split should be done on time.
+- Even when split by time, features may contain information about future.
+
+## Unexpected information
+- Meta data
+- Information in IDs
+- Row order
+
+## Leaderboard probing
+- types of LB probing
+- categories tightly connected with 'id' are vulnerable to LB probing
+ - company of use rin RedHat competition
+ - Year, Month, Week in WestNile Competition
+
+## Leaderboard probing
+<img src="http://latex.codecogs.com/gif.latex?-L*N&space;=&space;\sum_{i=1}^N&space;(y_i&space;\ln&space;C&space;&plus;&space;(1-y_i)\ln(1-C)))&space;\\&space;-L*N&space;=&space;N_1&space;\ln&space;C&space;&plus;&space;(N-N_1)&space;\ln(1-C))&space;\\&space;\frac{N_1}{N}&space;=&space;\frac{-L-\ln(1-C))}{\ln&space;C&space;-&space;\ln(1-C))}" /> 
+
+### Peculiar examples
+- Predict whether the content in an HTML file is sponsored or not
+- Data leak in archive dates. But is it all?
+ - Data Collection
+ - Date proxies
+
+### Expedia
+- Predict hotel group a user is going to book
+- Data leak in distance feature
+- Reverse engineering true coordinates
+
+### Flavours of physics
+- Machine learning problem for something that has never been observed
+- Signal event were simulated
+- Special statistical tests in order to punish the model that exploit simulation flaws
+- However, one could by-pass the tests, fully exploit simulation flaws and get a perfect score on the leaderboard.
+
+### Pairwise tasks
+- Data leakage in item frequencies
+- Similarities from connectivity matrix
+
+### Endcard
+
+## Expedia Kaggle Competition
+### Data leakage
+- destination_distance - user_city pair is a leak to true hotel location.
+A lot of matches between train and tests.
+- How to improve on that?
+- Features based on counts on corteges of such nature
+- try to find the true coordinates.
+
+### It was very important to get good approximation of destination_distance.
+- spherical distance.
