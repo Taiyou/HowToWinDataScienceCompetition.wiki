@@ -144,3 +144,51 @@ A lot of matches between train and tests.
 
 ### It was very important to get good approximation of destination_distance.
 - spherical distance.
+
+## EDA examples
+1. Numerical competition EDA
+### Problem setting
+- Perfectly balanced binary classification
+- Anonymized 21 features
+- Data changes every week
+### Data leakage 
+- Allegedly time series ()
+- Target variable depends on changes between each point (think of returns)
+- Approximate reconstruction of true order via nearest neighbourhood analysis
+- Top 10 via logistic regression on 21 original features + 21 features from nearest neighbor
+### Hardcore EDA
+1. every week data points change
+2. most of the rules were migrated.
+## Data leakages
+### Basic data leaks
+- How bad it is?
+- Whats the public opinion about it?
+- To exploit or not to exploit
+1. In a real world, no. but in competitions exploit them!
+### Leaks in time series
+1. split should be done on time
+- In real life we don't have information from future
+- In competitions first thing to look: train/public/private
+2. Even when split by time, features may contain information about future.
+- User history in CTR tasks
+- Weather
+### Unexpected information
+- Meta data
+- Information in IDs
+- Row order
+### Leaderboard probing and examples of rare data leaks
+- Types of LB probing
+- Categories tightly connected with 'id' are vulnerable to LB probing
+ - company of user in RedHat competition
+ - Year, Month, Week in WestNile Competition
+### Truly Native
+- Predict whether the content in an HTML file is sponsored or not
+- Data leak in archive dates. But is it all?
+ - Data collection
+### Expedia
+ - Predict hotel group a user is going to book
+ - Data leak in distance feature
+ - Reverse engineering true coordinates
+### Flavours of physics
+ - Machine learning problem for something that has be never been observed
+ - Signal events were simulated
