@@ -192,3 +192,24 @@ A lot of matches between train and tests.
 ### Flavours of physics
  - Machine learning problem for something that has be never been observed
  - Signal events were simulated
+### Pairwise tasks
+- Data leakage in item frequencies
+- Similarities from connectivity matrix
+## Quiz, Data leakages
+### Q1. Suppose that you have a credit scoring task, where you have to create a ML model that approximates expert evaluation of an individual's creditworthiness. Which of the following can potentially be a data leakage? Select all that apply.
+1. Among the features you have a company_id, an identifier of a company where this person works. It turns out that this feature is very important and adding it to the model significantly improves your score.
+2. An ID of a data point (row) in the train set correlates with target variable.
+3. First half of the data points in the train set has a score of 0, while the second half has scores > 0.
+### Answer
+2 and 3.
+### Q2. What is the most foolproof way to set up a time series competition?
+1. Split train, public and private parts of data by time. Remove time variable from test set, keep the features.
+2. Make a time based split for train/test and a random split for public/private.
+3. Split train, public and private parts of data by time. Remove all features except IDs (e.g. timestamp) from test set so that participants will generate all the features based on past and join them themselves.
+### Answer
+### Q3. Suppose that you have a binary classification task being evaluated by logloss metric. You know that there are 10000 rows in public chunk of test set and that constant 0.3 prediction gives the public score of 1.01. Mean of target variable in train is 0.44. What is the mean of target variable in public part of test data (up to 4 decimal places)?
+### Answer:
+
+### Q4. Suppose that you are solving image classification task.
+### Answer: check the id of picture
+3
