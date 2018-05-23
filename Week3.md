@@ -1,0 +1,91 @@
+# Metrics Optimization
+Metrics is to measure the quality of algorithms.
+
+- why there are so many
+ - difference metrics for different problems
+- why should be care about them in competitions
+ - It is how the competitors are ranked!
+Contents
+1. loss versus metric
+2. Review the most important metrics
+- for classification and regression tasks
+- discuss baseline solutions for their optimization
+3. Optimization techniques for the metrics
+
+### Motivation
+Chosen metric determines optimal decision boundary.
+### Take-away point
+If your model is scored with some metric, you get best results by optimizatin
+exactly that metric.
+### Motivation2
+explore metric based on data exploratory
+
+# Regression metrics review 1
+1. Regression
+ - MSE, RMSE, R-squared
+ - MASE,
+ - MSPE, MAPE
+2. Classification
+## MSE: Mean Square Error
+<a href="http://www.codecogs.com/eqnedit.php?latex=MSE&space;=&space;\frac{1}{N}&space;\sum_{i=1}^N&space;(y_i&space;-&space;\hat{y_i}))^2" target="_blank"><img src="http://latex.codecogs.com/gif.latex?MSE&space;=&space;\frac{1}{N}&space;\sum_{i=1}^N&space;(y_i&space;-&space;\hat{y_i}))^2" title="MSE = \frac{1}{N} \sum_{i=1}^N (y_i - \hat{y_i}))^2" /></a>
+## RMSE, root mean square error
+<a href="http://www.codecogs.com/eqnedit.php?latex=RMSE&space;=&space;\sqrt{\frac{1}{N}&space;\sum_{i=1}^{N}&space;(y_i&space;-&space;\hat{y_i}})^2&space;=&space;\sqrt{MSE}" target="_blank"><img src="http://latex.codecogs.com/gif.latex?RMSE&space;=&space;\sqrt{\frac{1}{N}&space;\sum_{i=1}^{N}&space;(y_i&space;-&space;\hat{y_i}})^2&space;=&space;\sqrt{MSE}" title="RMSE = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (y_i - \hat{y_i}})^2 = \sqrt{MSE}" /></a>
+## MAE: Mean Absolute Error
+<a href="http://www.codecogs.com/eqnedit.php?latex=MAE&space;=&space;\frac{1}{N}&space;\sum_{i=1}^N&space;|y_i&space;-&space;\hat{y_i}|" target="_blank"><img src="http://latex.codecogs.com/gif.latex?MAE&space;=&space;\frac{1}{N}&space;\sum_{i=1}^N&space;|y_i&space;-&space;\hat{y_i}|" title="MAE = \frac{1}{N} \sum_{i=1}^N |y_i - \hat{y_i}|" /></a>
+- Best Constant: target median
+
+### MAE vs. MSE
+- Do you have outliers in the data?
+ - Use MAE
+- Are you sure they are outliers?
+ - Use MAE
+- or they are just unexpected values we should still care about?
+ - Use MSE
+
+### Conclusion
+- MSE, RMSE, R-squared
+ 1. They are the same from optimation perspective
+- MAE
+ 2. robust to outliers
+
+# Regression metrics review 2
+## MSPE: Constant
+- best constant, weighted target mean
+<a href="http://www.codecogs.com/eqnedit.php?latex=MSPE&space;=&space;\frac{100&space;\%}{N}&space;\sum_{i=1}^{N}&space;(\frac{y_i&space;-&space;\alpha}{y_i})^2" target="_blank"><img src="http://latex.codecogs.com/gif.latex?MSPE&space;=&space;\frac{100&space;\%}{N}&space;\sum_{i=1}^{N}&space;(\frac{y_i&space;-&space;\alpha}{y_i})^2" title="MSPE = \frac{100 \%}{N} \sum_{i=1}^{N} (\frac{y_i - \alpha}{y_i})^2" /></a>
+
+## MSPE: constant
+- best constant, weighted target median
+<a href="http://www.codecogs.com/eqnedit.php?latex=MSPE&space;=&space;\frac{100&space;\%}{N}&space;\sum_{i=1}^{N}&space;|\frac{y_i&space;-&space;\alpha}{y_i}|" target="_blank"><img src="http://latex.codecogs.com/gif.latex?MSPE&space;=&space;\frac{100&space;\%}{N}&space;\sum_{i=1}^{N}&space;|\frac{y_i&space;-&space;\alpha}{y_i}|" title="MSPE = \frac{100 \%}{N} \sum_{i=1}^{N} |\frac{y_i - \alpha}{y_i}|" /></a>
+
+## RMSELE: root mean square logarithmic error
+<a href="http://www.codecogs.com/eqnedit.php?latex=RMSLE&space;=&space;\sqrt{&space;\frac{1}{N}&space;\sum_{i=1}^N&space;(log(y_i&space;&plus;&space;1)&space;-&space;log(\alpha&space;&plus;&space;1))^2&space;}" target="_blank"><img src="http://latex.codecogs.com/gif.latex?RMSLE&space;=&space;\sqrt{&space;\frac{1}{N}&space;\sum_{i=1}^N&space;(log(y_i&space;&plus;&space;1)&space;-&space;log(\alpha&space;&plus;&space;1))^2&space;}" title="RMSLE = \sqrt{ \frac{1}{N} \sum_{i=1}^N (log(y_i + 1) - log(\alpha + 1))^2 }" /></a>
+- Best constant, in log space is a mean target value
+- We need to exponentiate it to get an answer.
+
+## Conclusion
+- RMSPE, weighted version of MSE
+- MAPE, weighted version of MAE
+- MSLE, MSE in log space
+
+# Classification metrics
+- Accuracy
+- Logarithmic loss
+- Area under ROC curve
+- (Quadratic weighted) Kappa
+
+## Accuracy score
+- How frequently our class prediction is correct
+- Best constant, predict the mot frequent class.
+
+## Logarithmic loss
+- Binary
+<a href="http://www.codecogs.com/eqnedit.php?latex=LogLoss&space;=&space;-&space;\frac{1}{N}&space;\sum_{i=1}^N&space;y_i&space;log(\hat{y_i}&space;&plus;&space;(1-y_i)log(1-y_i)&space;)" target="_blank"><img src="http://latex.codecogs.com/gif.latex?LogLoss&space;=&space;-&space;\frac{1}{N}&space;\sum_{i=1}^N&space;y_i&space;log(\hat{y_i}&space;&plus;&space;(1-y_i)log(1-y_i)&space;)" title="LogLoss = - \frac{1}{N} \sum_{i=1}^N y_i log(\hat{y_i} + (1-y_i)log(1-y_i) )" /></a>
+
+## Area under curve
+- only for binary tasks
+- Depends only on order 
+
+## Cohen's Kappa motivation
+## Weighted error
+
+# General approaches for metrics optimization
