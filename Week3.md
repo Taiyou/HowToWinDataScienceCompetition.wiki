@@ -89,3 +89,69 @@ explore metric based on data exploratory
 ## Weighted error
 
 # General approaches for metrics optimization
+## Loss and metric
+- Target metric is what we want to optimize
+- Optimization loss is what model optimize
+## Approaches for taget metric optimization
+- just run the right model!
+ - MSE, Logloss
+- Preprocess train and optimize another metric
+ - MSPE, MAPE, RMSLE, ...
+- Optimize another metric, postprocess predictions
+ - accuracy, Kappa
+- Write custom loss function
+ - any, if you can
+
+## Early stopping
+ - Optimize metric M1, monitor metric M2
+
+# Regression metrics optimization
+## How do you optimize MESE?
+- tree-based, XGBoost, LightGBM
+- linear model, Vowpal Wabbit
+- Neural nets,
+
+## How do you MSPE and MAPE?
+- Use weights for samples
+- And use MSE
+- not every library accepts sample weights
+ 1. XGBoost, LightGBMaccept
+ 2. Neural nets
+- Resample the trainset
+ 1. df.sample(weights=sample_weights)
+ 2. and use any model that optimizes MSE
+ 3. Usually need t resample many time and average
+## Classificaiton metrics optimization 1
+- logloss
+- accuracy
+- AUC
+### How do we optimize Logloss
+- tree-based
+1. XGBoost, LightGBM
+- Linear models
+1. sklearn.<>Regression
+2. sklearn.SGDRegressor
+3. Vowpal Wabbit
+- Neural nets
+1. PyTorch
+2. Keras
+3. TF
+### Probability calibration
+- Platt scaling
+1. Just fit logistic regression to your prediction
+- Isotonic regression
+1. Just fit isotonic regression to your predictions
+- Stacking
+1. just fit XGboost or neural net to your predictions
+### Accuracy
+- threshold 0.5 might not be optomal
+
+### AUC
+- pairwise loss
+- XGBoost, LightGBM
+- Neural nets
+## Quadratic weighted kappa
+- optimize MSE and find right thresholds
+- custom smooth loss for GBDT or neural nets
+1. optimize MSE
+2. find right thresholds
