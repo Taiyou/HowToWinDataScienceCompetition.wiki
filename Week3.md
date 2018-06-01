@@ -28,6 +28,7 @@ explore metric based on data exploratory
 2. Classification
 ## MSE: Mean Square Error
 <a href="http://www.codecogs.com/eqnedit.php?latex=MSE&space;=&space;\frac{1}{N}&space;\sum_{i=1}^N&space;(y_i&space;-&space;\hat{y_i}))^2" target="_blank"><img src="http://latex.codecogs.com/gif.latex?MSE&space;=&space;\frac{1}{N}&space;\sum_{i=1}^N&space;(y_i&space;-&space;\hat{y_i}))^2" title="MSE = \frac{1}{N} \sum_{i=1}^N (y_i - \hat{y_i}))^2" /></a>
+- Best Constant: target mean
 ## RMSE, root mean square error
 <a href="http://www.codecogs.com/eqnedit.php?latex=RMSE&space;=&space;\sqrt{\frac{1}{N}&space;\sum_{i=1}^{N}&space;(y_i&space;-&space;\hat{y_i}})^2&space;=&space;\sqrt{MSE}" target="_blank"><img src="http://latex.codecogs.com/gif.latex?RMSE&space;=&space;\sqrt{\frac{1}{N}&space;\sum_{i=1}^{N}&space;(y_i&space;-&space;\hat{y_i}})^2&space;=&space;\sqrt{MSE}" title="RMSE = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (y_i - \hat{y_i}})^2 = \sqrt{MSE}" /></a>
 ## MAE: Mean Absolute Error
