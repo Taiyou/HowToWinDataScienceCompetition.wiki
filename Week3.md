@@ -156,3 +156,37 @@ explore metric based on data exploratory
 - custom smooth loss for GBDT or neural nets
 1. optimize MSE
 2. find right thresholds
+
+## Additional Reading Materials
+### Classification
+- [Evaluation Metrics for Classification Problems: Quick Examples + References](http://queirozf.com/entries/evaluation-metrics-for-classification-quick-examples-references)
+- [Decision Trees: “Gini” vs. “Entropy” criteria](https://www.garysieling.com/blog/sklearn-gini-vs-entropy-criteria)
+- [Understanding ROC curves
+](http://www.navan.name/roc/)
+### Ranking
+- [Learning to Rank using Gradient Descent](https://icml.cc/2015/wp-content/uploads/2015/06/icml_ranking.pdf)
+- [From RankNet to LambdaRank to
+LambdaMART: An Overview](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf)
+- [Learning to Rank Overview](https://wellecks.wordpress.com/2015/01/15/learning-to-rank-overview/)
+### Clustering
+- [A comparison of Extrinsic Clustering Evaluation
+Metrics based on Formal Constraints](http://nlp.uned.es/docs/amigo2007a.pdf)
+
+# Mean Encoding
+Mean encoding
+- construct encoding
+- correctly validate them
+- extend them
+
+## ways to use target variable
+- likelihood = mean(target)
+- weight of evidence = ln(goods/bads)*100
+- count=goods=sum(target)
+- diff=goods-bads
+
+## regularization
+1. CV loop inside training data
+2. smoothing
+3. 
+
+
