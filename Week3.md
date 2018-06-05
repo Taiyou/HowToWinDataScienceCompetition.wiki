@@ -187,6 +187,63 @@ Mean encoding
 ## regularization
 1. CV loop inside training data
 2. smoothing
-3. 
+3. adding random Noise
+4. sortind and calculating expanding mean
 
+### CV loop
+- robust and intuitive
+- usually decent results with 4-5 folds across different datasets
+- need to be careful with extreme situations like LOO (leave-one-out)
 
+### smoothoing
+- alpha controls the amount of regurization
+- only works together with some other regularization method.
+
+### Noise
+- Noise degrades the quality of encoding
+- how much noise should we ad?
+- usully used together with LOO
+1. disadvantage: very unstable
+
+### expanding mean
+- Least amount of leakage
+- no hyper parameters
+- irregular encoding quality
+- built - in in CatBoost
+
+### Conclusion
+- CV loop or expanding mean for practical tasks.
+
+### Generalizations and extensions
+- usiing target variable in different tasks. Regression, multiclass
+- Domains with many-to-many relations
+- Timeseries
+- Encoding intercations and numerical features.
+
+### Regression and multiclass
+- more statistics for regression tasks. Percentiles, std, distribution bins.
+- Introducint new information for one vs all classifiers in multi class tasks
+
+### Many-toMany relations
+- cross product of entities
+- statistics from vectors
+
+### Time series
+- Time structure allows us to make a lot of complicated features.
+- rolling statistics of target variable
+
+### Interactions and numerical features
+- analyzing fitted model
+- binning numeric and selecting interactions
+
+### correct validation reminder
+- local experiments
+1. estimate encoding on X_tr
+2. map them to X_tr and X_val
+3. Regularize on X_tr
+4. Validate model on X_tr/X_val split
+- submission
+1. Estimate encodings on whole train data
+2. Map them to Train and Test
+3. Regularize on Train
+4. fit to Train
