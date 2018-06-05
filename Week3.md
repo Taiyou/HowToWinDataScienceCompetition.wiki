@@ -247,3 +247,10 @@ Mean encoding
 2. Map them to Train and Test
 3. Regularize on Train
 4. fit to Train
+
+#### Main advantages
+- Compact transformation of categorical variables
+- Powerful basis for feature engineering
+#### Disadvantages:
+- need careful validation, there a lot of ways to overfit
+- Significant improvements only on specific datasets
