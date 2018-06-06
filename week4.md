@@ -93,8 +93,10 @@ Others:
  1. over random seed
  2. or over small deviations from optimal parameters.
 
-
-
+### Additional materials
+- [Tuning the hyper-parameters of an estimator (sklearn)](http://scikit-learn.org/stable/modules/grid_search.html)
+- [Optimizing hyperparams with hyperopt](http://fastml.com/optimizing-hyperparams-with-hyperopt/)
+- [Complete Guide to Parameter Tuning in Gradient Boosting (GBM) in Python](https://www.analyticsvidhya.com/blog/2016/02/complete-guide-parameter-tuning-gradient-boosting-gbm-python/)
 
 # Tip and tricks
 # Advanced features I
