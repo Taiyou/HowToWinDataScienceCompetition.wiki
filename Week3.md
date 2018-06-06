@@ -254,3 +254,18 @@ Mean encoding
 #### Disadvantages:
 - need careful validation, there a lot of ways to overfit
 - Significant improvements only on specific datasets
+
+## Quiz
+1. What can be an indicator of usefulness of mean encodings?
+### Answers
+Categorical variables with lots of levels.
+2. What is the purpose of regularization in case of mean encodings? Select all that apply.
+What is the purpose of regularization in case of mean encodings? Select all that apply.
+- Regularization allows to make feature space more sparse.
+3. What is the correct way of validation when doing mean encodings?
+- Fix cross-validation split, use that split to calculate mean encodings with CV-loop regularization, use the same split to validate the model. not correct
+4. Suppose we have a data frame 'df' with categorical variable 'item_id' and target variable 'target'.
+We create 2 different mean encodings:
+- via df['item_id_encoded1'] = df.groupby('item_id')['target'].transform('mean')
+- via OneHotEncoding item_id, fitting Linear Regression on one hot-encoded version of item_id and then calculating 'item_id_encoded2' as a prediction from this linear regression on the same data.
+
